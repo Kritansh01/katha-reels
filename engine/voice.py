@@ -4,7 +4,7 @@ usage: voice.py lines.json OUTDIR   -> OUTDIR/NN.mp3 and OUTDIR/durs.json
 The API key is injected by the session's network proxy (no key in code)."""
 import hashlib, json, os, subprocess, sys
 
-VOICE_ID = os.environ.get("VOICE_ID", "JBFqnCBsd6RMkjVDRZzb")  # George
+VOICE_ID = os.environ.get("VOICE_ID", "vIdhHAZdn1bGjKe1dFw8")  # Rudra (Hindi narrator)
 MODEL = os.environ.get("VOICE_MODEL", "eleven_multilingual_v2")
 SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.2}
 
