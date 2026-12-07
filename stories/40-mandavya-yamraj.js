@@ -56,7 +56,7 @@ const S = [
       figure({ ...YAMA, x: 470, y: 1100, s: 1.15, facing: -1, armFront: -0.25, armBack: lerp(0.1, -1.2, hit) }); c.restore();
       figure({ ...MANDAVYA, x: 170, y: 1100, s: 1.05, armFront: lerp(-0.3, -1.6, ease((lt - 1.2) / 0.5)), aura: 0.25 });
       lightning(230, 870, 450, 900, lt > 2 ? 1 - (lt - 2) / 2.5 : 0, 3);
-    }, subs: [[0, 0, ['मृत्यु के देवता {यमराज} को', 'एक ऋषि ने {श्राप} दे दिया...']], [0, 0, ['और यमराज को धरती पर', '{इंसान बनकर} जन्म लेना पड़ा।'], null, 0.8]] },
+    }, subs: [[0, 0, ['मृत्यु के देवता {यमराज} को', 'एक ऋषि ने {श्राप} दे दिया...']], [0, 0, ['और यमराज को धरती पर', '{इंसान बनकर} जन्म लेना पड़ा।'], null, 0.6]] },
   { d: 7, draw(t, lt) { // Mandavya meditating
       forest(t); hut(560, 1010, 1);
       figure({ ...MANDAVYA, x: 300, y: 1090, s: 1.15, seated: true, ...ARMS_UP, aura: 0.3 + 0.1 * Math.sin(lt * 2) });
@@ -76,7 +76,7 @@ const S = [
       const k = ease(lt / 1.5);
       figure({ ...SOLDIER, x: lerp(760, 470, k), y: 1110, s: 1.05, facing: -1, walk: k < 1 ? lt * 12 : null, armFront: lt > 1.6 ? -1.5 : undefined });
       figure({ ...SOLDIER, x: lerp(860, 580, k), y: 1120, s: 1, facing: -1, walk: k < 1 ? lt * 12 + 1 : null });
-    }, subs: [[0, 0, ['सैनिकों ने पूछा,', '"चोर किधर गए?"']], [0, 0, ['पर ऋषि {मौन} रहे।'], null, 0.7]] },
+    }, subs: [[0, 0, ['सैनिकों ने पूछा,', '"चोर किधर गए?"']], [0, 0, ['पर ऋषि {मौन} रहे।'], null, 0.5]] },
   { d: 5, draw(t, lt) { // loot found
       forest(t); hut(600, 1010, 0.9);
       figure({ ...MANDAVYA, x: 200, y: 1090, s: 1.05, seated: true, ...ARMS_UP, aura: 0.2 });
@@ -89,7 +89,7 @@ const S = [
       figure({ ...KING, x: 360, y: 1040, s: 1.15, seated: true, armFront: -1.5 * ease((lt - 0.8) / 0.4), aura: 0.15 });
       figure({ ...SOLDIER, x: 130, y: 1120, s: 1 }); figure({ ...SOLDIER, x: 590, y: 1120, s: 1, facing: -1 });
       if (lt > 1.4) { const fl = clamp(1 - (lt - 1.4) / 0.6); c.fillStyle = `rgba(200,20,20,${0.35 * fl})`; c.fillRect(0, 0, W, H + 400); }
-    }, subs: [[0, 0, ['राजा ने सज़ा दी:', '{सूली।}'], 'राजा ने सज़ा दी... सूली।', 0.8]] },
+    }, subs: [[0, 0, ['राजा ने सज़ा दी:', '{सूली।}'], 'राजा ने सज़ा दी... सूली।', 0.6]] },
   { d: 6, draw(t, lt) { // alive on the stake
       sky(t, 'night'); halo(360, 470, 110, t, '#ffd27a', 1.1); hills(980, '#141a30', 110, 0, 2); ground(1000, '#151a2a', '#07090f');
       glow(360, 640, 260, 'rgba(255,200,110,0.4)', 0.8 + 0.2 * Math.sin(lt * 2)); pole(360, 700);
@@ -117,7 +117,7 @@ const S = [
       if (fb > 0) { c.save(); c.globalAlpha = fb; c.beginPath(); c.arc(360, 560, 175, 0, 7); c.fillStyle = '#e8d6a8'; c.fill(); c.lineWidth = 8; c.strokeStyle = GOLD; c.stroke();
         c.clip(); ell(360, 690, 220, 60, '#9ab070'); figure({ ...BAL_MANDAVYA, x: 320, y: 690, s: 0.75, seated: true, armFront: -1.4 + Math.sin(lt * 5) * 0.15 });
         c.strokeStyle = '#6a8a3a'; c.lineWidth = 3; c.beginPath(); c.moveTo(358, 600); c.lineTo(410, 585); c.stroke(); insect(420, 580 + Math.sin(lt * 3) * 4, t); c.restore(); }
-    }, subs: [[0, 0, ['"मुझे ये दंड', '{किस पाप} का मिला?"']], [0, 0, ['यमराज बोले, "बचपन में तुमने', 'एक {कीड़े को तिनके से} चुभोया था।"'], null, 0.8]] },
+    }, subs: [[0, 0, ['"मुझे ये दंड', '{किस पाप} का मिला?"']], [0, 0, ['यमराज बोले, "बचपन में तुमने', 'एक {कीड़े को तिनके से} चुभोया था।"'], null, 0.6]] },
   { d: 8, draw(t, lt) { // the curse
       yamalok(t); buffalo(670, 1080, 0.85, -1);
       const hit = ease((lt - 3.2) / 0.3);
@@ -131,7 +131,7 @@ const S = [
       palace(t, false);
       glow(360, 900, 300, 'rgba(255,210,140,0.35)', ease(lt / 1.2));
       figure({ ...VIDURA, x: 360, y: 1110, s: 1.25, ...NAMASTE, aura: 0.3 * ease(lt / 1.2) });
-    }, subs: [[0, 0, ['यही यमराज, महाभारत में बने...', '{महात्मा विदुर।}'], null, 0.8]] },
+    }, subs: [[0, 0, ['यही यमराज, महाभारत में बने...', '{महात्मा विदुर।}'], null, 0.6]] },
   { d: 6.5, draw(t, lt) { // the rule
       forest(t);
       bigText('14', 'वर्ष', Math.min(1, (lt - 1.2) / 0.5));

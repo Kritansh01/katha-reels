@@ -7,7 +7,7 @@ import base64, hashlib, json, os, subprocess, sys
 
 VOICE_ID = os.environ.get("VOICE_ID", "JBFqnCBsd6RMkjVDRZzb")  # George
 MODEL = os.environ.get("VOICE_MODEL", "eleven_multilingual_v2")
-SETTINGS = {"stability": 0.45, "similarity_boost": 0.75, "style": 0.3, "speed": float(os.environ.get("VOICE_SPEED", "0.9"))}
+SETTINGS = {"stability": float(os.environ.get("VOICE_STABILITY", "0.3")), "similarity_boost": 0.75, "style": float(os.environ.get("VOICE_STYLE", "0.65")), "use_speaker_boost": True, "speed": float(os.environ.get("VOICE_SPEED", "1.05"))}
 GAP = 0.12  # natural breath kept between consecutive lines
 
 items = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
