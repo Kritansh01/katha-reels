@@ -1,4 +1,4 @@
-// usage: node render.js preview t1,t2,...   |   node render.js video out.mp4
+// usage: node render.js STORY.js preview t1,t2,...   |   node render.js STORY.js video out.mp4
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const D = __dirname;
@@ -12,15 +12,16 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
 <script>window.HANDLE=${JSON.stringify(process.env.HANDLE || '@YOURHANDLE')};</script></body></html>`;
 
 (async () => {
-  const [mode, arg] = process.argv.slice(2);
+  const [story, mode, arg] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
   await page.setContent(html);
   await page.evaluate(async () => { await document.fonts.load('600 31px Hind', 'अ'); await document.fonts.load('700 31px Hind', 'अa'); await document.fonts.ready; });
   await page.addScriptTag({ path: path.join(D, 'scene.js') });
+  await page.addScriptTag({ path: path.resolve(story) });
   const grab = async t => Buffer.from((await page.evaluate(t => { renderFrame(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t)), 'base64');
   if (mode === 'preview') {
-    for (const t of arg.split(',').map(Number)) fs.writeFileSync(path.join(D, `prev_${t}.png`), await grab(t));
+    for (const t of arg.split(',').map(Number)) fs.writeFileSync(path.resolve(`prev_${t}.png`), await grab(t));
   } else {
     const fps = 30, dur = await page.evaluate(() => DURATION);
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', arg], { stdio: ['pipe', 'inherit', 'inherit'] });
