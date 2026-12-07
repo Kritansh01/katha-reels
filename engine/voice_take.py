@@ -11,6 +11,10 @@ SETTINGS = {"stability": float(os.environ.get("VOICE_STABILITY", "0.35")), "simi
 GAP = 0.12  # natural breath kept between consecutive lines
 
 items = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
+# pronunciation fixes: spoken text only (subtitles keep the proper spelling)
+PRON = [("ऋषि", "रिशि"), ("ऋ", "रि")]
+for it in items:
+    for a, b in PRON: it["text"] = it["text"].replace(a, b)
 full, spans = "", []
 for it in items:
     if full: full += " "
