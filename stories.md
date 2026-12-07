@@ -9,7 +9,7 @@ Status: [ ] todo · [x] posted
 | 2 | Ganesha's parikrama | एक दौड़, जिसे गणेश जी ने बिना कहीं गए जीत लिया। | Shiva, Parvati, Ganesha, Kartikeya |
 | 3 | Why Shiva's throat is blue | एक विष, जो पूरी सृष्टि को खत्म कर सकता था। | Shiva, devas, asuras |
 | 4 | Ravana lifts Kailash | रावण ने पूरा कैलाश उठा लिया, फिर शिव ने बस एक अंगूठा दबाया। | Ravana, Shiva |
-| 5 | Hanuman and the sun | बचपन में हनुमान जी ने सूर्य को फल समझकर निगल लिया। | Hanuman, Surya, Indra |
+| 5 | ✅ Hanuman and the sun (posted 2026-12-07) | बचपन में हनुमान जी ने सूर्य को फल समझकर निगल लिया। | Hanuman, Surya, Indra |
 | 6 | Why Hanuman wears sindoor | सीता माता की एक चुटकी सिंदूर देखकर हनुमान जी ने पूरा शरीर रंग लिया। | Hanuman, Sita |
 | 7 | Markandeya and Yama | सोलह साल की उम्र में मरना तय था, फिर यमराज को खाली हाथ लौटना पड़ा। | Markandeya, Yama, Shiva |
 | 8 | Sudama's rice | दो मुट्ठी चावल, जिनके बदले कृष्ण ने दो लोक दे दिए। | Krishna, Sudama |
