@@ -84,6 +84,7 @@ function figure(o) {
   if (o.item === 'spear') { c.strokeStyle = '#8a5a2a'; c.lineWidth = 5; c.beginPath(); c.moveTo(44, 10); c.lineTo(44, top - 80); c.stroke(); c.fillStyle = '#d9dde8'; c.beginPath(); c.moveTo(44, top - 120); c.lineTo(54, top - 88); c.lineTo(44, top - 78); c.lineTo(34, top - 88); c.fill(); }
   if (o.item === 'vajra') { c.save(); c.translate(18, top + 12); c.rotate(o.armFront ?? 0); c.translate(0, 62); c.fillStyle = GOLD; rr(-5, -34, 10, 68, 4, GOLD); for (const k of [-1, 1]) { c.beginPath(); c.moveTo(0, k * 30); c.lineTo(-14, k * 46); c.lineTo(0, k * 62); c.lineTo(14, k * 46); c.closePath(); c.fill(); } ell(0, 0, 9, 9, '#d23b3b'); c.restore(); }
   if (o.item === 'gada') { c.save(); c.translate(18, top + 12); c.rotate(o.armFront ?? 0); c.translate(0, 58); rr(-4, -10, 8, 80, 3, '#b07a2a'); ell(0, 86, 22, 24, GOLD); ell(0, 86, 12, 14, GOLD2); c.restore(); }
+  if (o.item === 'veena') { c.save(); c.translate(-6, top + 50); c.rotate(-0.55); rr(-4, -100, 8, 185, 3, '#8a5a2a'); ell(0, -104, 17, 17, '#b5651d'); ell(0, 86, 22, 22, '#b5651d'); c.strokeStyle = '#f4e2b0'; c.lineWidth = 1; for (const dx of [-2, 2]) { c.beginPath(); c.moveTo(dx, -90); c.lineTo(dx, 80); c.stroke(); } c.restore(); }
   const hy = top - 26;
   if (o.head === 'monkey') {
     ell(-24, hy, 10, 12, o.ear || '#e9b98a'); ell(24, hy, 10, 12, o.ear || '#e9b98a');
@@ -107,6 +108,7 @@ function figure(o) {
     ell(0, hy - 13, 3, 3, '#d23b3b');
     if (o.hair === 'bun') { ell(0, hy - 22, 22, 10, '#2a1c14'); ell(0, hy - 38, 13, 16, '#2a1c14'); c.strokeStyle = '#f4f1e0'; c.lineWidth = 3; c.beginPath(); c.arc(-6, hy - 42, 9, 2.2, 4.4); c.stroke(); c.strokeStyle = '#8fd1ff'; c.lineWidth = 3; c.beginPath(); c.moveTo(4, hy - 52); c.quadraticCurveTo(14, hy - 70, 4, hy - 82); c.stroke(); }
     else if (o.hair === 'long') { ell(0, hy - 18, 22, 10, '#1d1414'); crown(hy - 20, 16, 18); }
+    else if (o.hair === 'topknot') { ell(0, hy - 18, 21, 9, '#2a1c14'); ell(0, hy - 34, 10, 12, '#2a1c14'); rr(-11, hy - 26, 22, 5, 2, GOLD2); }
     else if (o.crown) crown(hy - 18, 20, 24);
     else ell(0, hy - 18, 20, 10, '#2a1c14');
   }
@@ -119,6 +121,7 @@ const HANUMAN = { skin: '#d9874a', robe: '#e0462b', robe2: '#e8a020', head: 'mon
 const BAL_HANUMAN = { skin: '#e0955a', robe: '#e0462b', robe2: '#e0462b', head: 'monkey', tail: true, baby: true };
 const INDRA = { skin: '#f2c9a0', robe: '#f4f1e0', robe2: '#e0b040', crown: true, item: 'vajra' };
 const ANJANA = { skin: '#c98a5a', robe: '#2e7d4f', robe2: '#3f9a63', hair: 'long' };
+const NARADA = { skin: '#f2c9a0', robe: '#f4f1e0', robe2: '#e8a020', hair: 'topknot', item: 'veena' };
 const KARTIK = { skin: '#f0c08e', robe: '#2e7d4f', robe2: '#e0a030', crown: true, item: 'spear' };
 function mouse(x, y, s = 1) { c.save(); c.translate(x, y); c.scale(s, s); ell(0, -12, 20, 13, '#8b8fa3'); ell(18, -18, 10, 9, '#8b8fa3'); ell(16, -27, 5, 6, '#c9a0b0'); ell(22, -19, 2, 2, '#111'); c.strokeStyle = '#8b8fa3'; c.lineWidth = 3; c.beginPath(); c.moveTo(-20, -10); c.quadraticCurveTo(-40, -4, -36, -24); c.stroke(); c.restore(); }
 function peacock(x, y, t, s = 1, f = 1, rider = true) {
@@ -143,7 +146,7 @@ function subtitle(lines, k, y = 1085) {
   const sc = 0.94 + 0.06 * ease(k);
   c.save(); c.globalAlpha = ease(k); c.translate(W / 2, y); c.scale(sc, sc);
   c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 10); c.fillStyle = 'rgba(14,12,22,0.86)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 1.5; c.stroke();
-  c.textBaseline = 'middle';
+  c.textBaseline = 'middle'; c.textAlign = 'left';
   lines.forEach((l, i) => {
     let x = -ws[i] / 2; const yy = -bh / 2 + 11 + lh * (i + 0.5) + 3;
     l.split(/(\{[^}]*\})/).filter(Boolean).forEach(seg => { const hi = seg[0] === '{'; const txt = seg.replace(/[{}]/g, ''); c.fillStyle = hi ? '#f7b742' : '#ffffff'; c.fillText(txt, x, yy); x += c.measureText(txt).width; });
@@ -170,7 +173,7 @@ window.applyTiming = function (durs) {
     const nominal = sc.b - sc.a; let local = 0.35; const subs = [];
     for (const sb of sc.subs) { const d = durs[k]; place.push({ i: k++, start: cursor + local }); subs.push([local, local + d + 0.15, sb[2]]); local += d + 0.35; }
     if (sc.outro) { place.push({ i: k, start: cursor + 0.5 }); local = Math.max(local, durs[k++] + 1.2); }
-    const len = Math.max(local + 0.2, 1.5);
+    const len = Math.max(local + 0.2, 1.5, nominal * (sc.minFrac ?? 0.65));
     sc.a = cursor; sc.b = cursor + len; sc.subs = subs; sc.warp = nominal / len; cursor += len;
   }
   window.DURATION = cursor;
@@ -183,7 +186,7 @@ const COVER_DUR = 1.2;
 window.coverDur = () => (window.COVER ? COVER_DUR : 0);
 window.totalDuration = () => window.DURATION + window.coverDur();
 function drawCover() {
-  const cv = window.COVER;
+  const cv = window.COVER; c.save();
   if (cv.draw) cv.draw(); else { const [si, slt] = cv.bg, sc = window.SCENES[si]; c.save(); c.translate(0, -180); sc.draw(5 + slt, slt); c.restore(); }
   // darken the top so the title pops
   const g = c.createLinearGradient(0, 150, 0, 640); g.addColorStop(0, 'rgba(8,6,14,0.8)'); g.addColorStop(0.7, 'rgba(8,6,14,0.45)'); g.addColorStop(1, 'rgba(8,6,14,0)');
@@ -204,6 +207,7 @@ function drawCover() {
     c.textAlign = 'center';
   });
   c.font = `700 24px ${FONT}`; c.fillStyle = 'rgba(255,255,255,0.9)'; c.textAlign = 'center'; c.fillText(HANDLE.toUpperCase(), 360, 1150);
+  c.restore();
 }
 
 window.renderFrame = function (t) {
