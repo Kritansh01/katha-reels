@@ -21,7 +21,8 @@ caption = open(caption_file, encoding="utf-8").read().strip()
 
 c = curl("-X", "POST", f"{GRAPH}/{IG_USER}/media", "--data-urlencode", "media_type=REELS",
          "--data-urlencode", "upload_type=resumable", "--data-urlencode", f"caption={caption}",
-         "--data-urlencode", "share_to_feed=true")
+         "--data-urlencode", "share_to_feed=true",
+         "--data-urlencode", f"thumb_offset={os.environ.get('THUMB_MS', '500')}")
 if "uri" not in c:
     sys.exit(f"container failed: {c}")
 up = curl("-X", "POST", c["uri"], "-H", "offset: 0", "-H", f"file_size: {os.path.getsize(video)}", "--data-binary", "@" + video)

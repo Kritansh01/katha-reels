@@ -91,3 +91,10 @@ window.SCENES = [
     }, subs: [] },
 ];
 window.DURATION = 30.5;
+// cover: background from scene 3 (flight to the sun), 3.5s in
+window.COVER = { kicker: 'बाल हनुमान की कथा', lines: ['जब {सूर्य} को ही', 'निगल गए हनुमान!'], bg: [2, 3.5],
+  draw() {
+    sky(5, 'dawn'); halo(490, 830, 160, 2, '#ff8a3a', 1.4);
+    cloud(40, 1080, 1.2, 'rgba(255,220,200,0.35)'); cloud(500, 1150, 1, 'rgba(255,220,200,0.3)');
+    c.save(); c.translate(0, 150); c.scale(1.5, 1.5); flyer(110, 500, 0.7, 2, { mouth: 1 }); c.restore();
+  } };

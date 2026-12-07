@@ -174,10 +174,41 @@ window.applyTiming = function (durs) {
     sc.a = cursor; sc.b = cursor + len; sc.subs = subs; sc.warp = nominal / len; cursor += len;
   }
   window.DURATION = cursor;
-  return { place, duration: cursor };
+  const cd = window.coverDur(); place.forEach(p => p.start += cd);
+  return { place, duration: cursor + cd };
 };
 
+// ---------- cover / thumbnail (first COVER_DUR seconds of the video) ----------
+const COVER_DUR = 1.2;
+window.coverDur = () => (window.COVER ? COVER_DUR : 0);
+window.totalDuration = () => window.DURATION + window.coverDur();
+function drawCover() {
+  const cv = window.COVER;
+  if (cv.draw) cv.draw(); else { const [si, slt] = cv.bg, sc = window.SCENES[si]; c.save(); c.translate(0, -180); sc.draw(5 + slt, slt); c.restore(); }
+  // darken the top so the title pops
+  const g = c.createLinearGradient(0, 150, 0, 640); g.addColorStop(0, 'rgba(8,6,14,0.8)'); g.addColorStop(0.7, 'rgba(8,6,14,0.45)'); g.addColorStop(1, 'rgba(8,6,14,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, 640);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  // kicker pill
+  c.font = `700 30px ${FONT}`; const kw = c.measureText(cv.kicker).width + 44;
+  c.beginPath(); c.roundRect(360 - kw / 2, 268, kw, 52, 26); c.fillStyle = '#f7b742'; c.fill();
+  c.fillStyle = '#2a120a'; c.fillText(cv.kicker, 360, 296);
+  // title lines with {highlight}
+  c.font = `700 84px ${FONT}`; c.lineJoin = 'round';
+  cv.lines.forEach((l, i) => {
+    const y = 410 + i * 104, segs = l.split(/(\{[^}]*\})/).filter(Boolean), clean = l.replace(/[{}]/g, '');
+    let x = 360 - c.measureText(clean).width / 2; c.textAlign = 'left';
+    for (const seg of segs) { const hi = seg[0] === '{', txt = seg.replace(/[{}]/g, '');
+      c.strokeStyle = 'rgba(10,6,4,0.9)'; c.lineWidth = 12; c.strokeText(txt, x, y);
+      c.fillStyle = hi ? '#f7b742' : '#ffffff'; c.fillText(txt, x, y); x += c.measureText(txt).width; }
+    c.textAlign = 'center';
+  });
+  c.font = `700 24px ${FONT}`; c.fillStyle = 'rgba(255,255,255,0.9)'; c.textAlign = 'center'; c.fillText(HANDLE.toUpperCase(), 360, 1150);
+}
+
 window.renderFrame = function (t) {
+  if (t < window.coverDur()) { drawCover(); return; }
+  t -= window.coverDur();
   const SCENES = window.SCENES;
   const sc = SCENES.find(s => t >= s.a && t < s.b) || SCENES[SCENES.length - 1];
   const lt = t - sc.a, len = sc.b - sc.a;

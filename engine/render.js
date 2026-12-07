@@ -23,10 +23,14 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
   let timing = null;
   if (process.env.VOICE_DIR) timing = await page.evaluate(d => applyTiming(d), JSON.parse(fs.readFileSync(path.join(process.env.VOICE_DIR, 'durs.json'))));
   if (mode === 'script') { console.log(JSON.stringify(await page.evaluate(() => narration()))); await browser.close(); return; }
+  if (mode === 'cover') {
+    const png = await page.evaluate(() => { renderFrame(0.5); const o = document.createElement('canvas'); o.width = 1080; o.height = 1920; o.getContext('2d').drawImage(document.getElementById('c'), 0, 0, 1080, 1920); return o.toDataURL('image/png').split(',')[1]; });
+    fs.writeFileSync(arg, Buffer.from(png, 'base64')); await browser.close(); return;
+  }
   if (mode === 'preview') {
     for (const t of arg.split(',').map(Number)) fs.writeFileSync(path.resolve(`prev_${t}.png`), await grab(t));
   } else {
-    const fps = 30, dur = await page.evaluate(() => DURATION);
+    const fps = 30, dur = await page.evaluate(() => totalDuration());
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', arg], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = 0; i < Math.round(dur * fps); i++) { const buf = await grab(i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
