@@ -8,3 +8,5 @@ Flat-vector Hindi mythology reels, rendered in code.
 - `engine/fonts/` – Hind (OFL) Devanagari fonts
 
 Set the watermark with `HANDLE=@katha.sanskar`.
+
+**New session? Read [HANDOFF.md](HANDOFF.md) first.**
