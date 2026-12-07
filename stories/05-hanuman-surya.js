@@ -70,7 +70,7 @@ window.SCENES = [
       if (hit) { const fl = clamp(1 - (lt - 1.9) / 0.4); c.fillStyle = `rgba(255,250,220,${0.8 * fl})`; c.fillRect(0, 0, W, H + 400); }
       const fall = ease((lt - 1.9) / 1.6);
       flyer(240 - fall * 40, 860 + fall * 260, 0.25 + fall * 1.8, t, { mouth: 0 });
-    }, subs: [[0.2, 2.4, ['तब देवराज इंद्र ने', '{वज्र} चला दिया,']], [2.5, 4.9, ['जो उनकी {हनु} (ठुड्डी) पर लगा।']]] },
+    }, subs: [[0.2, 2.4, ['तब देवराज इंद्र ने', '{वज्र} चला दिया,']], [2.5, 4.9, ['जो उनकी {हनु} (ठुड्डी) पर लगा।'], 'जो उनकी हनु, यानी ठुड्डी पर लगा।']] },
 
   { a: 23.5, b: 28, draw(t, lt) {
       sky(t, 'dawn'); halo(360, 520, 100, t, '#ffd27a', 1.2);
@@ -82,7 +82,7 @@ window.SCENES = [
       for (const p of PETALS) { const yy = ((lt * 140 * p.s + p.d * 300) % 1400) - 120; c.globalAlpha = ease(lt / 1); ell(p.x + Math.sin(lt * 2 + p.w) * 20, yy + 180, 6, 3.5, '#f39a2e', lt * 2 + p.w); } c.globalAlpha = 1;
     }, subs: [[0.3, 4.3, ['तभी से उनका नाम पड़ा,', '{हनुमान}।']]] },
 
-  { a: 28, b: 30.5, end: true, draw(t, lt) {
+  { a: 28, b: 30.5, end: true, outro: 'ऐसी और कथाओं के लिए, फॉलो करें कथा संस्कार।', draw(t, lt) {
       sky(t, 'night'); halo(360, 520, 120, t);
       c.save(); c.globalAlpha = ease(lt / 0.5); c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = `700 46px ${FONT}`; c.fillStyle = '#fff'; c.fillText('ऐसी और कथाओं के लिए', 360, 820);

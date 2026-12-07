@@ -156,6 +156,27 @@ function watermark(x = 610, y = 330) {
 }
 
 
+// ---------- voiceover timing ----------
+const plain = lines => lines.join(' ').replace(/[{}]/g, '');
+window.narration = function () {
+  const out = [];
+  for (const sc of window.SCENES) { for (const sb of sc.subs) out.push(sb[3] || plain(sb[2])); if (sc.outro) out.push(sc.outro); }
+  return out;
+};
+// Re-time scenes so each subtitle lasts as long as its spoken line; animations are stretched to fit.
+window.applyTiming = function (durs) {
+  let k = 0, cursor = 0; const place = [];
+  for (const sc of window.SCENES) {
+    const nominal = sc.b - sc.a; let local = 0.35; const subs = [];
+    for (const sb of sc.subs) { const d = durs[k]; place.push({ i: k++, start: cursor + local }); subs.push([local, local + d + 0.15, sb[2]]); local += d + 0.35; }
+    if (sc.outro) { place.push({ i: k, start: cursor + 0.5 }); local = Math.max(local, durs[k++] + 1.2); }
+    const len = Math.max(local + 0.2, 1.5);
+    sc.a = cursor; sc.b = cursor + len; sc.subs = subs; sc.warp = nominal / len; cursor += len;
+  }
+  window.DURATION = cursor;
+  return { place, duration: cursor };
+};
+
 window.renderFrame = function (t) {
   const SCENES = window.SCENES;
   const sc = SCENES.find(s => t >= s.a && t < s.b) || SCENES[SCENES.length - 1];
@@ -164,7 +185,7 @@ window.renderFrame = function (t) {
   const [z0, z1] = sc.zoom || [1.0, 1.05], [fx, fy] = sc.focus || [360, 700], z = lerp(z0, z1, ease(lt / len));
   c.translate(fx, fy); c.scale(z, z); c.translate(-fx, -fy);
   if (!sc.end) c.translate(0, -180);
-  sc.draw(t, lt);
+  sc.draw(t, lt * (sc.warp || 1));
   c.restore();
   for (const [s0, s1, lines] of sc.subs) if (lt >= s0 && lt < s1) subtitle(lines, Math.min((lt - s0) / 0.25, (s1 - lt) / 0.2));
   if (!sc.end) watermark();

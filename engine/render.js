@@ -20,6 +20,9 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
   await page.addScriptTag({ path: path.join(D, 'scene.js') });
   await page.addScriptTag({ path: path.resolve(story) });
   const grab = async t => Buffer.from((await page.evaluate(t => { renderFrame(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t)), 'base64');
+  let timing = null;
+  if (process.env.VOICE_DIR) timing = await page.evaluate(d => applyTiming(d), JSON.parse(fs.readFileSync(path.join(process.env.VOICE_DIR, 'durs.json'))));
+  if (mode === 'script') { console.log(JSON.stringify(await page.evaluate(() => narration()))); await browser.close(); return; }
   if (mode === 'preview') {
     for (const t of arg.split(',').map(Number)) fs.writeFileSync(path.resolve(`prev_${t}.png`), await grab(t));
   } else {
@@ -27,6 +30,19 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', arg], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = 0; i < Math.round(dur * fps); i++) { const buf = await grab(i / fps); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
+    // audio: soft drone bed, plus voice clips placed at their subtitle times (drone ducks under the voice)
+    const tmp = arg + '.video.mp4'; fs.renameSync(arg, tmp);
+    const drone = `aevalsrc='(0.10*sin(2*PI*130.81*t)+0.07*sin(2*PI*196*t)*(0.7+0.3*sin(2*PI*0.2*t))+0.05*sin(2*PI*261.63*t)*(0.6+0.4*sin(2*PI*0.13*t+1))+0.03*sin(2*PI*392*t)*(0.5+0.5*sin(2*PI*0.5*t)))':s=44100:d=${dur}`;
+    const args = ['-y', '-v', 'error', '-i', tmp, '-f', 'lavfi', '-i', drone];
+    let fc = `[1]aecho=0.8:0.7:120|260:0.35|0.2,lowpass=f=1800,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, dur - 2)}:d=2,volume=${timing ? 0.55 : 1.4}[bed]`;
+    let mix = '[bed]';
+    if (timing) {
+      timing.place.forEach((p, j) => { args.push('-i', path.join(process.env.VOICE_DIR, String(p.i).padStart(2, '0') + '.mp3')); const ms = Math.round(p.start * 1000); fc += `;[${j + 2}]adelay=${ms}|${ms},volume=1.6[v${j}]`; mix += `[v${j}]`; });
+      fc += `;${mix}amix=inputs=${timing.place.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]`;
+    } else fc = fc.replace('[bed]', '[a]');
+    args.push('-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', arg);
+    await new Promise((res, rej) => spawn('ffmpeg', args, { stdio: 'inherit' }).on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()));
+    fs.unlinkSync(tmp);
   }
   await browser.close();
 })();
