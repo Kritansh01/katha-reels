@@ -21,7 +21,10 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
   await page.addScriptTag({ path: path.resolve(story) });
   const grab = async t => Buffer.from((await page.evaluate(t => { renderFrame(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t)), 'base64');
   let timing = null;
-  if (process.env.VOICE_DIR) timing = await page.evaluate(d => applyTiming(d), JSON.parse(fs.readFileSync(path.join(process.env.VOICE_DIR, 'durs.json'))));
+  let take = null;
+  if (process.env.VOICE_DIR && fs.existsSync(path.join(process.env.VOICE_DIR, 'timeline.json'))) take = await page.evaluate(d => applyTimeline(d), JSON.parse(fs.readFileSync(path.join(process.env.VOICE_DIR, 'timeline.json'))));
+  else if (process.env.VOICE_DIR) timing = await page.evaluate(d => applyTiming(d), JSON.parse(fs.readFileSync(path.join(process.env.VOICE_DIR, 'durs.json'))));
+  if (mode === 'items') { console.log(JSON.stringify(await page.evaluate(() => narrationItems()))); await browser.close(); return; }
   if (mode === 'script') { console.log(JSON.stringify(await page.evaluate(() => narration()))); await browser.close(); return; }
   if (mode === 'cover') {
     const png = await page.evaluate(() => { renderFrame(0.5); const o = document.createElement('canvas'); o.width = 1080; o.height = 1920; o.getContext('2d').drawImage(document.getElementById('c'), 0, 0, 1080, 1920); return o.toDataURL('image/png').split(',')[1]; });
@@ -38,11 +41,14 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
     const tmp = arg + '.video.mp4'; fs.renameSync(arg, tmp);
     const drone = `aevalsrc='(0.10*sin(2*PI*130.81*t)+0.07*sin(2*PI*196*t)*(0.7+0.3*sin(2*PI*0.2*t))+0.05*sin(2*PI*261.63*t)*(0.6+0.4*sin(2*PI*0.13*t+1))+0.03*sin(2*PI*392*t)*(0.5+0.5*sin(2*PI*0.5*t)))':s=44100:d=${dur}`;
     const args = ['-y', '-v', 'error', '-i', tmp, '-f', 'lavfi', '-i', drone];
-    let fc = `[1]aecho=0.8:0.7:120|260:0.35|0.2,lowpass=f=1800,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, dur - 2)}:d=2,volume=${timing ? 0.55 : 1.4}[bed]`;
+    let fc = `[1]aecho=0.8:0.7:120|260:0.35|0.2,lowpass=f=1800,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, dur - 2)}:d=2,volume=${timing || take ? 0.5 : 1.4}[bed]`;
     let mix = '[bed]';
     if (timing) {
       timing.place.forEach((p, j) => { args.push('-i', path.join(process.env.VOICE_DIR, String(p.i).padStart(2, '0') + '.mp3')); const ms = Math.round(p.start * 1000); fc += `;[${j + 2}]adelay=${ms}|${ms},volume=1.6[v${j}]`; mix += `[v${j}]`; });
       fc += `;${mix}amix=inputs=${timing.place.length + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]`;
+    } else if (take) {
+      args.push('-i', path.join(process.env.VOICE_DIR, 'voice.wav')); const ms = Math.round(take.voiceAt * 1000);
+      fc += `;[2]adelay=${ms}|${ms},volume=1.6[v];[bed][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]`;
     } else fc = fc.replace('[bed]', '[a]');
     args.push('-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', arg);
     await new Promise((res, rej) => spawn('ffmpeg', args, { stdio: 'inherit' }).on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()));

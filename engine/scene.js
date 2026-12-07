@@ -166,6 +166,27 @@ window.narration = function () {
   for (const sc of window.SCENES) { for (const sb of sc.subs) out.push(sb[3] || plain(sb[2])); if (sc.outro) out.push(sc.outro); }
   return out;
 };
+// items for a one-take narration: subtitle entry = [s0, s1, lines, spokenText?, pauseAfter?]
+window.narrationItems = function () {
+  const out = [];
+  for (const sc of window.SCENES) { for (const sb of sc.subs) out.push({ text: sb[3] || plain(sb[2]), pause: sb[4] || 0 }); if (sc.outro) out.push({ text: sc.outro, pause: 0 }); }
+  return out;
+};
+// Lay scenes on a one-take timeline [{start,end}] (seconds, before the cover). Hard cuts between scenes.
+window.applyTimeline = function (tl) {
+  const S = window.SCENES; let k = 0; const first = [], last = [];
+  for (const sc of S) { const n = sc.subs.length + (sc.outro ? 1 : 0); first.push(k); last.push(k + n - 1); k += n; }
+  const starts = S.map((sc, i) => i === 0 ? 0 : Math.max(tl[last[i - 1]].end + 0.05, tl[first[i]].start - 0.3));
+  const endAll = tl[tl.length - 1].end + 1.6;
+  S.forEach((sc, i) => {
+    const nominal = sc.b - sc.a, a = starts[i], b = i + 1 < S.length ? starts[i + 1] : endAll;
+    sc.subs = sc.subs.map((sb, j) => { const it = first[i] + j, nx = it + 1 < tl.length ? tl[it + 1].start : endAll;
+      return [tl[it].start - a - 0.05, Math.min(nx - 0.08, tl[it].end + 0.7) - a, sb[2]]; });
+    sc.a = a; sc.b = b; sc.warp = nominal / (b - a); sc.cut = true;
+  });
+  window.DURATION = endAll;
+  return { duration: endAll + window.coverDur(), voiceAt: window.coverDur() };
+};
 // Re-time scenes so each subtitle lasts as long as its spoken line; animations are stretched to fit.
 window.applyTiming = function (durs) {
   let k = 0, cursor = 0; const place = [];
@@ -225,6 +246,7 @@ window.renderFrame = function (t) {
   for (const [s0, s1, lines] of sc.subs) if (lt >= s0 && lt < s1) subtitle(lines, Math.min((lt - s0) / 0.25, (s1 - lt) / 0.2));
   if (!sc.end) watermark();
   // fade transitions
-  const f = Math.min(lt / 0.3, (len - lt) / 0.3);
+  const last = sc === SCENES[SCENES.length - 1];
+  const f = sc.cut ? (last ? (len - lt) / 0.6 : 1) : Math.min(lt / 0.3, (len - lt) / 0.3);
   if (f < 1) { c.fillStyle = `rgba(0,0,0,${1 - clamp(f)})`; c.fillRect(0, 0, W, H); }
 };
