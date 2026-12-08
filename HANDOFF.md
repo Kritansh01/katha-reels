@@ -135,6 +135,7 @@ The user has Claude Pro.
 | 05 Hanuman & Surya | Posted on IG (older style, George voice) |
 | 02 Ganesha parikrama (1 min) | Rendered, **not posted** (famous story, low priority) |
 | 40 Mandavya & Yamraj | **Posted 2026-12-07** on IG https://www.instagram.com/reel/DgpQ9vMxyrF/ and FB https://www.facebook.com/reel/2145190516090907/ (Rudra voice, SFX, 74 s) |
+| 41 Kandu & Pramlocha (907 years) | **Posted 2026-12-08** on IG https://www.instagram.com/reel/DgsLmHYBoN0/ and FB https://www.facebook.com/reel/1019821740602207/ (65 s) |
 
 ## 8. YouTube
 
@@ -146,7 +147,7 @@ The user has Claude Pro.
 
 ## 9. Next steps
 
-1. **Next story, already approved: "907 साल की एक शाम"** (Vishnu Purana: Kandu rishi and Pramlocha).
+1. ~~"907 साल की एक शाम"~~ done and posted. Posting plan: option C (2 reels on 2–3 days a week, otherwise 1; evening slot 8 PM IST, extra slot ~1 PM). Old approved script kept below for reference: (Vishnu Purana: Kandu rishi and Pramlocha).
    - Approved script (⏸ = long pause):
      > एक ऋषि को लगा, बस **एक शाम** बीती है... ⏸ पर असल में बीत चुके थे, **नौ सौ सात साल!**
      > गोमती नदी के किनारे, **महर्षि कण्डु** घोर तपस्या कर रहे थे।
