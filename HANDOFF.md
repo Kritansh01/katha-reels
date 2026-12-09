@@ -137,6 +137,7 @@ The user has Claude Pro.
 | 40 Mandavya & Yamraj | **Posted 2026-12-07** on IG https://www.instagram.com/reel/DgpQ9vMxyrF/ and FB https://www.facebook.com/reel/2145190516090907/ (Rudra voice, SFX, 74 s) |
 | 41 Kandu & Pramlocha (907 years) | **Posted 2026-12-08** on IG https://www.instagram.com/reel/DgsLmHYBoN0/ and FB https://www.facebook.com/reel/1019821740602207/ (65 s) |
 | 42 Ketaki flower's curse (short, 41 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/DguGXTGqh-T/ and FB https://www.facebook.com/reel/1373103721507505/ |
+| 43 Gunanidhi becomes Kuber (61 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/Dguw2osRAOI/ and FB https://www.facebook.com/reel/1146938511376691/ |
 
 ## 8. YouTube
 
@@ -167,9 +168,8 @@ The user has Claude Pro.
    - Then the outro line.
    - Keep the apsara modestly dressed and the scenes devotional in tone.
 2. Make the cover and caption, show them to the user, and post only after "yes". Also give him the YouTube title and description.
-3. **Approved for the evening of 2026-12-09 (about 60 s): Gunanidhi becomes Kuber.** The script was shown in chat and approved. Hook: "जो चोर शिव मंदिर में चोरी करने घुसा था... वही आगे चलकर बना धन का देवता, कुबेर।" Cover: "चोर कैसे बना **धन का देवता**?"
+3. ~~Gunanidhi becomes Kuber~~: done and posted 2026-12-09. The script was shown in chat and approved. Hook: "जो चोर शिव मंदिर में चोरी करने घुसा था... वही आगे चलकर बना धन का देवता, कुबेर।" Cover: "चोर कैसे बना **धन का देवता**?"
 4. The remaining unique stories. Propose 2 at a time, with scripts, and ask before making them:
-   1. Gunanidhi the thief becomes Kuber: जो चोर शिव मंदिर में चोरी करने घुसा था, वही अगले जन्म में धन का देवता बना।
    2. Ruru and Pramadvara: मरी हुई पत्नी को वापस लाने के लिए उसने अपनी आधी उम्र दे दी।
    3. Muchukund and Kalyavan: जिस राजा की नींद तोड़ने वाला भस्म हो जाता था, कृष्ण अपने दुश्मन को उसी के पास ले गए।
    4. Ashtavakra: गर्भ में ही बेटे ने पिता की गलती पकड़ी... और पिता ने उसे श्राप दे दिया।
