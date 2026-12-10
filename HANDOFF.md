@@ -138,6 +138,7 @@ The user has Claude Pro.
 | 41 Kandu & Pramlocha (907 years) | **Posted 2026-12-08** on IG https://www.instagram.com/reel/DgsLmHYBoN0/ and FB https://www.facebook.com/reel/1019821740602207/ (65 s) |
 | 42 Ketaki flower's curse (short, 41 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/DguGXTGqh-T/ and FB https://www.facebook.com/reel/1373103721507505/ |
 | 43 Gunanidhi becomes Kuber (61 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/Dguw2osRAOI/ and FB https://www.facebook.com/reel/1146938511376691/ |
+| 44 Ganesh becomes Ekdant (48 s) | **Posted 2026-12-10** on IG https://www.instagram.com/reel/DgxVfpWKuWx/ and FB https://www.facebook.com/reel/2090600308322178/ |
 
 ## 8. YouTube
 
@@ -176,7 +177,6 @@ The user has Claude Pro.
    5. Upamanyu: एक गरीब बच्चे ने माँ से दूध माँगा... और शिव जी ने उसे दूध का सागर दे दिया।
    6. Shani dev's gaze: शनि देव की नज़र से सब डरते हैं... इसका कारण उनकी अपनी पत्नी का श्राप है।
    7. Kakbhushundi: एक कौआ, जिसने कई बार रामायण होते देखी।
-   8. Ganesh becomes Ekdant: परशुराम का फरसा गणेश जी पर चला... और उन्होंने उसे रोका नहीं।
    9. Jambavan and Vamana: जाम्बवान इतने प्राचीन थे कि उन्होंने वामन भगवान की परिक्रमा की थी।
 4. Later: a daily schedule for 1 reel a day. Make the reel ahead of time, the user approves it, then post. A scheduled task can remind and prepare, but posting always waits for his "yes".
 5. Update `stories.md` with the unique story list and posted status.

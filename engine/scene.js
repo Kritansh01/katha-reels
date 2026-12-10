@@ -98,7 +98,7 @@ function figure(o) {
     ell(-26, hy + 2, 22, 30, o.ear || '#f0b8a0'); ell(26, hy + 2, 22, 30, o.ear || '#f0b8a0');
     ell(0, hy, 28, 28, skin);
     c.strokeStyle = skin; c.lineWidth = 14; c.lineCap = 'round'; c.beginPath(); c.moveTo(6, hy + 10); c.quadraticCurveTo(20, hy + 46, 6, hy + 58); c.quadraticCurveTo(-4, hy + 64, -2, hy + 54); c.stroke();
-    c.strokeStyle = '#fff8e8'; c.lineWidth = 5; c.beginPath(); c.moveTo(14, hy + 14); c.lineTo(24, hy + 24); c.stroke(); c.lineCap = 'butt';
+    c.strokeStyle = '#fff8e8'; c.lineWidth = 5; c.beginPath(); c.moveTo(14, hy + 14); c.lineTo(24, hy + 24); if (o.tusks === 2) { c.moveTo(-12, hy + 14); c.lineTo(-24, hy + 26); } c.stroke(); c.lineCap = 'butt';
     ell(12, hy - 4, 3, 3.5, '#2a1a10'); ell(0, hy - 16, 3, 5, '#d23b3b');
     c.save(); crown(hy - 18, 20, 28); c.restore();
   } else {
