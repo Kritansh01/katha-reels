@@ -103,7 +103,8 @@ function figure(o) {
     c.save(); crown(hy - 18, 20, 28); c.restore();
   } else {
     ell(0, hy, 22, 24, skin);
-    ell(9, hy - 2, 3, 3.5, '#2a1a10');
+    if (o.eyes === 'closed') { c.strokeStyle = '#2a1a10'; c.lineWidth = 2.5; c.beginPath(); c.arc(9, hy - 3, 4, 0.2, Math.PI - 0.2); c.stroke(); }
+    else ell(9, o.eyes === 'down' ? hy + 2 : hy - 2, 3, o.eyes === 'down' ? 2.2 : 3.5, o.eyeCol || '#2a1a10');
     if (o.beard) { c.fillStyle = '#eee'; c.beginPath(); c.moveTo(-18, hy + 4); c.quadraticCurveTo(0, hy + 54, 18, hy + 4); c.fill(); }
     ell(0, hy - 13, 3, 3, '#d23b3b');
     if (o.hair === 'bun') { ell(0, hy - 22, 22, 10, '#2a1c14'); ell(0, hy - 38, 13, 16, '#2a1c14'); c.strokeStyle = '#f4f1e0'; c.lineWidth = 3; c.beginPath(); c.arc(-6, hy - 42, 9, 2.2, 4.4); c.stroke(); c.strokeStyle = '#8fd1ff'; c.lineWidth = 3; c.beginPath(); c.moveTo(4, hy - 52); c.quadraticCurveTo(14, hy - 70, 4, hy - 82); c.stroke(); }

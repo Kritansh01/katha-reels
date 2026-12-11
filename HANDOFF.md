@@ -139,6 +139,7 @@ The user has Claude Pro.
 | 42 Ketaki flower's curse (short, 41 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/DguGXTGqh-T/ and FB https://www.facebook.com/reel/1373103721507505/ |
 | 43 Gunanidhi becomes Kuber (61 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/Dguw2osRAOI/ and FB https://www.facebook.com/reel/1146938511376691/ |
 | 44 Ganesh becomes Ekdant (48 s) | **Posted 2026-12-10** on IG https://www.instagram.com/reel/DgxVfpWKuWx/ and FB https://www.facebook.com/reel/2090600308322178/ |
+| 45 Why Shani's gaze is feared (51 s) | **Posted 2026-12-11** on IG and FB (links in post output) |
 
 ## 8. YouTube
 
@@ -175,7 +176,6 @@ The user has Claude Pro.
    3. Muchukund and Kalyavan: जिस राजा की नींद तोड़ने वाला भस्म हो जाता था, कृष्ण अपने दुश्मन को उसी के पास ले गए।
    4. Ashtavakra: गर्भ में ही बेटे ने पिता की गलती पकड़ी... और पिता ने उसे श्राप दे दिया।
    5. Upamanyu: एक गरीब बच्चे ने माँ से दूध माँगा... और शिव जी ने उसे दूध का सागर दे दिया।
-   6. Shani dev's gaze: शनि देव की नज़र से सब डरते हैं... इसका कारण उनकी अपनी पत्नी का श्राप है।
    7. Kakbhushundi: एक कौआ, जिसने कई बार रामायण होते देखी।
    9. Jambavan and Vamana: जाम्बवान इतने प्राचीन थे कि उन्होंने वामन भगवान की परिक्रमा की थी।
 4. Later: a daily schedule for 1 reel a day. Make the reel ahead of time, the user approves it, then post. A scheduled task can remind and prepare, but posting always waits for his "yes".
