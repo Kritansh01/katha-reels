@@ -139,7 +139,7 @@ The user has Claude Pro.
 | 42 Ketaki flower's curse (short, 41 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/DguGXTGqh-T/ and FB https://www.facebook.com/reel/1373103721507505/ |
 | 43 Gunanidhi becomes Kuber (61 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/Dguw2osRAOI/ and FB https://www.facebook.com/reel/1146938511376691/ |
 | 44 Ganesh becomes Ekdant (48 s) | **Posted 2026-12-10** on IG https://www.instagram.com/reel/DgxVfpWKuWx/ and FB https://www.facebook.com/reel/2090600308322178/ |
-| 45 Why Shani's gaze is feared (51 s) | **Posted 2026-12-11** on IG and FB (links in post output) |
+| 45 Why Shani's gaze is feared (51 s) | **Posted 2026-12-11** on IG https://www.instagram.com/reel/Dg0C1_Bs1Cy/ and FB https://www.facebook.com/reel/2220037931950874/ |
 
 ## 8. YouTube
 
