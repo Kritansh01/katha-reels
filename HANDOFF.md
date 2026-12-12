@@ -141,7 +141,7 @@ The user has Claude Pro.
 | 44 Ganesh becomes Ekdant (48 s) | **Posted 2026-12-10** on IG https://www.instagram.com/reel/DgxVfpWKuWx/ and FB https://www.facebook.com/reel/2090600308322178/ |
 | 45 Why Shani's gaze is feared (51 s) | **Posted 2026-12-11** on IG https://www.instagram.com/reel/Dg0C1_Bs1Cy/ and FB https://www.facebook.com/reel/2220037931950874/ |
 | 46 Ruru-Pramadvara, half his life (59 s) | **Posted 2026-12-12** on IG https://www.instagram.com/reel/Dg1akjRptPg/ and FB https://www.facebook.com/reel/3072131579800287/ |
-| 47 Muchukund-Kalyavan (66 s) | Ready; to post 2026-12-12 at 8 PM IST |
+| 47 Muchukund-Kalyavan (66 s) | **Posted 2026-12-12 8 PM** on IG https://www.instagram.com/reel/Dg2hnGOg8BD/ and FB https://www.facebook.com/reel/30228090013465680/ (IG upload failed once with ProcessingFailedError; `--ig-only` retry worked) |
 
 ## 8. YouTube
 
