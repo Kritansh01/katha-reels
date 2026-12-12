@@ -140,8 +140,8 @@ The user has Claude Pro.
 | 43 Gunanidhi becomes Kuber (61 s) | **Posted 2026-12-09** on IG https://www.instagram.com/reel/Dguw2osRAOI/ and FB https://www.facebook.com/reel/1146938511376691/ |
 | 44 Ganesh becomes Ekdant (48 s) | **Posted 2026-12-10** on IG https://www.instagram.com/reel/DgxVfpWKuWx/ and FB https://www.facebook.com/reel/2090600308322178/ |
 | 45 Why Shani's gaze is feared (51 s) | **Posted 2026-12-11** on IG https://www.instagram.com/reel/Dg0C1_Bs1Cy/ and FB https://www.facebook.com/reel/2220037931950874/ |
-| 46 | Ruru-Pramadvara (half life) | 59 s | posted 2026-12-12 ~10:30 IST | [IG](https://www.instagram.com/reel/Dg1akjRptPg/) · [FB](https://www.facebook.com/reel/3072131579800287/) |
-| 47 | Muchukund-Kalyavan | 66 s | ready, scheduled 2026-12-12 20:00 IST | — |
+| 46 Ruru-Pramadvara, half his life (59 s) | **Posted 2026-12-12** on IG https://www.instagram.com/reel/Dg1akjRptPg/ and FB https://www.facebook.com/reel/3072131579800287/ |
+| 47 Muchukund-Kalyavan (66 s) | Ready; to post 2026-12-12 at 8 PM IST |
 
 ## 8. YouTube
 
