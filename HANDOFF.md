@@ -142,6 +142,8 @@ The user has Claude Pro.
 | 45 Why Shani's gaze is feared (51 s) | **Posted 2026-12-11** on IG https://www.instagram.com/reel/Dg0C1_Bs1Cy/ and FB https://www.facebook.com/reel/2220037931950874/ |
 | 46 Ruru-Pramadvara, half his life (59 s) | **Posted 2026-12-12** on IG https://www.instagram.com/reel/Dg1akjRptPg/ and FB https://www.facebook.com/reel/3072131579800287/ |
 | 47 Muchukund-Kalyavan (66 s) | **Posted 2026-12-12 8 PM** on IG https://www.instagram.com/reel/Dg2hnGOg8BD/ and FB https://www.facebook.com/reel/30228090013465680/ (IG upload failed once with ProcessingFailedError; `--ig-only` retry worked) |
+| 48 Upamanyu, ocean of milk (61 s) | **Posted 2026-12-16** on IG https://www.instagram.com/reel/Dg_4dCcPxDT/ and FB https://www.facebook.com/reel/2094807981237334/ |
+| 49 Ashtavakra (75 s) | **Posted 2026-12-16** on IG https://www.instagram.com/reel/Dg_4n83BIOk/ and FB https://www.facebook.com/reel/1871504130546304/ |
 
 ## 8. YouTube
 
