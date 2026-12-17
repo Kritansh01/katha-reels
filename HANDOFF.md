@@ -146,7 +146,7 @@ The user has Claude Pro.
 | 47 Muchukund-Kalyavan (66 s) | **Posted 2026-12-12 8 PM** on IG https://www.instagram.com/reel/Dg2hnGOg8BD/ and FB https://www.facebook.com/reel/30228090013465680/ (IG upload failed once with ProcessingFailedError; `--ig-only` retry worked) |
 | 48 Upamanyu, ocean of milk (61 s) | **Posted 2026-12-16** on IG https://www.instagram.com/reel/Dg_4dCcPxDT/ and FB https://www.facebook.com/reel/2094807981237334/ |
 | 49 Ashtavakra (75 s) | **Posted 2026-12-16** on IG https://www.instagram.com/reel/Dg_4n83BIOk/ and FB https://www.facebook.com/reel/1871504130546304/ |
-| 50 Jambavan, Vamana to Krishna (69 s) | **Posted 2026-12-17 ~11:55 PM** on IG https://www.instagram.com/reel/DhDyc3eKh4H/ and FB https://www.facebook.com/reel/1927815941719139/ |
+| 50 Jambavan, Vamana to Krishna (69 s) | **Posted 2026-12-17 ~11:40 PM** on IG https://www.instagram.com/reel/DhDyc3eKh4H/ and FB https://www.facebook.com/reel/1927815941719139/ |
 
 ## 8. YouTube
 
