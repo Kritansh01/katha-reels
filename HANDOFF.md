@@ -15,6 +15,8 @@ The user is Kritansh. Talk to him in simple Hinglish, step by step.
 - The target is **1 reel a day, about 60–90 s**. Longer is OK; the user said "lambi ho to chalne dena".
 - Repo: `Kritansh01/katha-reels`. Cloud environment: **katha-reels**.
 
+> **Update 2026-12-17:** the user wants fully automatic posting: "Tum yar krte q ni ho post na poochte ho na aur kuch?" Make and post reels on schedule without asking: every day at about 8 PM IST, plus about 1 PM IST on Wednesday and Saturday. Always send him the video, the IG/FB links, and the YouTube title and description afterwards.
+
 ## 2. Rules from the user (always follow)
 
 1. **Ask before making each story.** Show the script (Hindi, with ⏸ pause marks) and the cover text. Build the reel only after he says ok.
