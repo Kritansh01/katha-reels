@@ -147,6 +147,7 @@ The user has Claude Pro.
 | 48 Upamanyu, ocean of milk (61 s) | **Posted 2026-12-16** on IG https://www.instagram.com/reel/Dg_4dCcPxDT/ and FB https://www.facebook.com/reel/2094807981237334/ |
 | 49 Ashtavakra (75 s) | **Posted 2026-12-16** on IG https://www.instagram.com/reel/Dg_4n83BIOk/ and FB https://www.facebook.com/reel/1871504130546304/ |
 | 50 Jambavan, Vamana to Krishna (69 s) | **Posted 2026-12-17 ~11:40 PM** on IG https://www.instagram.com/reel/DhDyc3eKh4H/ and FB https://www.facebook.com/reel/1927815941719139/ |
+| 51 Kakbhushundi, the crow who told Garuda the Ram katha (66 s) | **Posted 2026-12-18 (auto)** on IG https://www.instagram.com/reel/DhF5YuBR9Do/ and FB https://www.facebook.com/reel/2000468661338246/ |
 
 ## 8. YouTube
 
