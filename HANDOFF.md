@@ -148,6 +148,7 @@ The user has Claude Pro.
 | 49 Ashtavakra (75 s) | **Posted 2026-12-16** on IG https://www.instagram.com/reel/Dg_4n83BIOk/ and FB https://www.facebook.com/reel/1871504130546304/ |
 | 50 Jambavan, Vamana to Krishna (69 s) | **Posted 2026-12-17 ~11:40 PM** on IG https://www.instagram.com/reel/DhDyc3eKh4H/ and FB https://www.facebook.com/reel/1927815941719139/ |
 | 51 Kakbhushundi, the crow who told Garuda the Ram katha (66 s) | **Posted 2026-12-18 (auto)** on IG https://www.instagram.com/reel/DhF5YuBR9Do/ and FB https://www.facebook.com/reel/2000468661338246/ |
+| 52 Narad becomes a woman, Vishnu's maya (69 s) | **Posted 2026-12-19 1 PM (auto extra)** on IG https://www.instagram.com/reel/DhHw8vSPmlZ/ and FB https://www.facebook.com/reel/1719728909937176/ |
 
 ## 8. YouTube
 
