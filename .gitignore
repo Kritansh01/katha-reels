@@ -2,3 +2,4 @@ node_modules/
 *.mp4
 prev_*.png
 .voice-cache/
+__pycache__/
