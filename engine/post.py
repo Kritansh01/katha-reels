@@ -47,13 +47,20 @@ def upload(uri, video, token):
 
 def post_instagram(video, caption, token, publish):
     # container, status and publish go through the system-user token (injected); the upload uses the Page token
-    c = graph(f"{IG_USER}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                                   "share_to_feed": "true", "thumb_offset": os.environ.get("THUMB_MS", "500")})
-    if "uri" not in c:
-        return print(f"[IG] container failed: {c}") or False
-    up = upload(c["uri"], video, token)
-    if not up.get("success"):
-        return print(f"[IG] upload failed: {up}") or False
+    # the rupload step sometimes fails with ProcessingFailedError; a fresh container after a pause usually works
+    for attempt in range(5):
+        if attempt:
+            time.sleep(45)
+        c = graph(f"{IG_USER}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
+                                       "share_to_feed": "true", "thumb_offset": os.environ.get("THUMB_MS", "500")})
+        if "uri" not in c:
+            return print(f"[IG] container failed: {c}") or False
+        up = upload(c["uri"], video, token)
+        if up.get("success"):
+            break
+        print(f"[IG] upload failed (attempt {attempt + 1}/5): {up}")
+    else:
+        return False
     for _ in range(60):
         s = graph(f"{c['id']}?fields=status_code,status")
         if s.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
