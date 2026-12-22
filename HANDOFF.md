@@ -152,6 +152,7 @@ The user has Claude Pro.
 | 53 Why Tulsi is never offered to Ganesh (65 s) | **Posted 2026-12-19 (auto)** on IG https://www.instagram.com/reel/DhIeQW4tFqu/ and FB https://www.facebook.com/reel/2316002198970542/ |
 | 54 Aruni becomes Uddalaka (62 s) | **Posted 2026-12-20 (auto)** on IG https://www.instagram.com/reel/DhLDmdSBSFR/ and FB https://www.facebook.com/reel/1784101819949399/ (IG upload failed 6 times; `post.py` now retries up to 5 times, 45 s apart) |
 | 55 Mandhata (Yuvanashva gives birth, Indra's finger) | 70s | **Posted 2026-12-21 (auto)** on IG https://www.instagram.com/reel/DhNn0F1h8tY/ and FB https://www.facebook.com/reel/1176168481553844/ |
+| 56 Kacha learns Sanjeevani inside Shukracharya's belly (76 s) | **Posted 2026-12-22 (auto)** on IG https://www.instagram.com/reel/DhQMuiIhpOT/ and FB https://www.facebook.com/reel/2274662780133612/ |
 
 ## 8. YouTube
 
