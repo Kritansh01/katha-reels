@@ -155,9 +155,10 @@ function subtitle(lines, k, y = 1085) {
   c.restore();
 }
 // fixed headline at the top for the whole reel (trend style): window.TOPLINE = 'text {highlight}'
-function topline(l, y = 210) {
+function topline(l, y = 165) {
   c.save(); c.font = `700 48px ${FONT}`; c.lineJoin = 'round'; c.textBaseline = 'middle'; c.textAlign = 'left';
-  const segs = l.split(/(\{[^}]*\})/).filter(Boolean); let x = 360 - c.measureText(l.replace(/[{}]/g, '')).width / 2;
+  const tw = c.measureText(l.replace(/[{}]/g, '')).width; rr(360 - tw / 2 - 24, y - 40, tw + 48, 80, 16, 'rgba(10,6,14,0.72)');
+  const segs = l.split(/(\{[^}]*\})/).filter(Boolean); let x = 360 - tw / 2;
   for (const seg of segs) { const hi = seg[0] === '{', txt = seg.replace(/[{}]/g, ''); c.strokeStyle = 'rgba(10,6,4,0.95)'; c.lineWidth = 10; c.strokeText(txt, x, y);
     c.fillStyle = hi ? '#f7b742' : '#ffffff'; c.fillText(txt, x, y); x += c.measureText(txt).width; }
   c.restore();
