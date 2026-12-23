@@ -141,7 +141,7 @@ function peacock(x, y, t, s = 1, f = 1, rider = true) {
 // ---------- subtitles / branding ----------
 function subtitle(lines, k, y = 1085) {
   if (k <= 0) return;
-  c.font = `600 31px ${FONT}`; const lh = 44;
+  c.font = `700 34px ${FONT}`; const lh = 48;
   const ws = lines.map(l => l.replace(/[{}]/g, '')).map(l => c.measureText(l).width);
   const bw = Math.max(...ws) + 44, bh = lines.length * lh + 22;
   const sc = 0.94 + 0.06 * ease(k);
@@ -152,6 +152,14 @@ function subtitle(lines, k, y = 1085) {
     let x = -ws[i] / 2; const yy = -bh / 2 + 11 + lh * (i + 0.5) + 3;
     l.split(/(\{[^}]*\})/).filter(Boolean).forEach(seg => { const hi = seg[0] === '{'; const txt = seg.replace(/[{}]/g, ''); c.fillStyle = hi ? '#f7b742' : '#ffffff'; c.fillText(txt, x, yy); x += c.measureText(txt).width; });
   });
+  c.restore();
+}
+// fixed headline at the top for the whole reel (trend style): window.TOPLINE = 'text {highlight}'
+function topline(l, y = 210) {
+  c.save(); c.font = `700 48px ${FONT}`; c.lineJoin = 'round'; c.textBaseline = 'middle'; c.textAlign = 'left';
+  const segs = l.split(/(\{[^}]*\})/).filter(Boolean); let x = 360 - c.measureText(l.replace(/[{}]/g, '')).width / 2;
+  for (const seg of segs) { const hi = seg[0] === '{', txt = seg.replace(/[{}]/g, ''); c.strokeStyle = 'rgba(10,6,4,0.95)'; c.lineWidth = 10; c.strokeText(txt, x, y);
+    c.fillStyle = hi ? '#f7b742' : '#ffffff'; c.fillText(txt, x, y); x += c.measureText(txt).width; }
   c.restore();
 }
 function watermark(x = 610, y = 330) {
@@ -204,7 +212,7 @@ window.applyTiming = function (durs) {
 };
 
 // ---------- cover / thumbnail (first COVER_DUR seconds of the video) ----------
-const COVER_DUR = 1.2;
+const COVER_DUR = 0.5;
 window.coverDur = () => (window.COVER ? COVER_DUR : 0);
 window.totalDuration = () => window.DURATION + window.coverDur();
 function drawCover() {
@@ -239,13 +247,14 @@ window.renderFrame = function (t) {
   const sc = SCENES.find(s => t >= s.a && t < s.b) || SCENES[SCENES.length - 1];
   const lt = t - sc.a, len = sc.b - sc.a;
   c.save();
-  const [z0, z1] = sc.zoom || [1.0, 1.05], [fx, fy] = sc.focus || [360, 700], z = lerp(z0, z1, ease(lt / len));
+  const [z0, z1] = sc.zoom || [1.0, 1.1], [fx, fy] = sc.focus || [360, 700], z = lerp(z0, z1, ease(lt / len));
   c.translate(fx, fy); c.scale(z, z); c.translate(-fx, -fy);
   if (!sc.end) c.translate(0, -180);
   sc.draw(t, lt * (sc.warp || 1));
   c.restore();
   for (const [s0, s1, lines] of sc.subs) if (lt >= s0 && lt < s1) subtitle(lines, Math.min((lt - s0) / 0.25, (s1 - lt) / 0.2));
   if (!sc.end) watermark();
+  if (!sc.end && window.TOPLINE) topline(window.TOPLINE);
   // fade transitions
   const last = sc === SCENES[SCENES.length - 1];
   const f = sc.cut ? (last ? (len - lt) / 0.6 : 1) : Math.min(lt / 0.3, (len - lt) / 0.3);

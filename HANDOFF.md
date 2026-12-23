@@ -199,3 +199,16 @@ The user has Claude Pro.
 - Commit as `-c user.name="Claude" -c user.email="noreply@anthropic.com"`.
 - Push with `git -c push.negotiate=true push`.
 - Keep rendered mp4s out of the repo: deliverables go to `/home/user/`, covers to `assets/`, captions to `captions/`.
+
+## 2026-12-23: TRENDY STYLE (user: "thoda trendy reel daalna shuru kro, views nahi aa rahe")
+Data (IG insights, reels 40-56): views stuck at ~120-200, avg watch time only 10-16 s on 60-75 s reels, shares ~0.
+Best: Kandu-Pramlocha (626 views, 19 s watch, "time" twist), Shani drishti (320, famous deity). Obscure names (Upamanyu, Mandhata) did worst.
+New rules for every reel from now:
+- LENGTH 30-45 s (max ~50). 6-8 short scenes, a cut every 3-5 s. Subtitle lines short.
+- TOPIC: famous deities/characters people search (Shiv, Krishna, Hanuman, Ram, Ravan, Karna, Shani, Yamraj, Kalki, Kalyug, Mahakal, Kumbh, temples' mysteries) with a SHOCKING lesser-known fact/twist. Not obscure names nobody knows.
+- HOOK in first 2 s, curiosity/shock: "99% लोग नहीं जानते...", "X ने Y को क्यों...?", "...का असली कारण". No slow setup; answer/twist withheld till the end.
+- window.TOPLINE = 'short headline {hl} 😱' (fixed headline at top for whole reel; engine draws it). Keep it ~25 chars.
+- Cover is now 0.5 s (was 1.2) and IG thumb at 250 ms; default zoom 1.0→1.1.
+- OUTRO must push SHARES + follow: e.g. 'ये कथा उस दोस्त को भेजिए जो महादेव का भक्त है, और फॉलो करें कथा संस्कार।'
+- End scene question to drive comments ("कमेंट में बताइए...").
+- Caption: keyword-rich first line (IG search), 5-8 hashtags only, share CTA.

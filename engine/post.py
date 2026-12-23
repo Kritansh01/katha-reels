@@ -52,7 +52,7 @@ def post_instagram(video, caption, token, publish):
         if attempt:
             time.sleep(45)
         c = graph(f"{IG_USER}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                                       "share_to_feed": "true", "thumb_offset": os.environ.get("THUMB_MS", "500")})
+                                       "share_to_feed": "true", "thumb_offset": os.environ.get("THUMB_MS", "250")})
         if "uri" not in c:
             return print(f"[IG] container failed: {c}") or False
         up = upload(c["uri"], video, token)
