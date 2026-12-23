@@ -154,6 +154,7 @@ The user has Claude Pro.
 | 55 Mandhata (Yuvanashva gives birth, Indra's finger) | 70s | **Posted 2026-12-21 (auto)** on IG https://www.instagram.com/reel/DhNn0F1h8tY/ and FB https://www.facebook.com/reel/1176168481553844/ |
 | 56 Kacha learns Sanjeevani inside Shukracharya's belly (76 s) | **Posted 2026-12-22 (auto)** on IG https://www.instagram.com/reel/DhQMuiIhpOT/ and FB https://www.facebook.com/reel/2274662780133612/ |
 | 57 Kaal Bhairav cuts Brahma's head, Kotwal of Kashi (55 s, first TRENDY style) | **Posted 2026-12-23 1 PM (auto)** on IG https://www.instagram.com/reel/DhSEHSHBkz-/ and FB https://www.facebook.com/reel/1485740093092035/ |
+| 58 Krishna's departure, Jara's arrow (Bali reborn) (42 s, trendy) | **Posted 2026-12-23 (auto)** on IG https://www.instagram.com/reel/DhSxL1bhuQp/ and FB https://www.facebook.com/reel/1577192917521207/ |
 
 ## 8. YouTube
 
