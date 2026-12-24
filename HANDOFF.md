@@ -155,6 +155,7 @@ The user has Claude Pro.
 | 56 Kacha learns Sanjeevani inside Shukracharya's belly (76 s) | **Posted 2026-12-22 (auto)** on IG https://www.instagram.com/reel/DhQMuiIhpOT/ and FB https://www.facebook.com/reel/2274662780133612/ |
 | 57 Kaal Bhairav cuts Brahma's head, Kotwal of Kashi (55 s, first TRENDY style) | **Posted 2026-12-23 1 PM (auto)** on IG https://www.instagram.com/reel/DhSEHSHBkz-/ and FB https://www.facebook.com/reel/1485740093092035/ |
 | 58 Krishna's departure, Jara's arrow (Bali reborn) (42 s, trendy) | **Posted 2026-12-23 (auto)** on IG https://www.instagram.com/reel/DhSxL1bhuQp/ and FB https://www.facebook.com/reel/1577192917521207/ |
+| 59 Ashwatthama, still alive? (44 s, trendy + dark/rahasya test) | **Posted 2026-12-24 (auto)** on IG https://www.instagram.com/reel/DhVWDVHRDAV/ and FB https://www.facebook.com/reel/30269439192663326/ |
 
 ## 8. YouTube
 
@@ -216,3 +217,5 @@ New rules for every reel from now:
 - Caption: keyword-rich first line (IG search), 5-8 hashtags only, share CTA.
 
 - Note (57): narration stretched it to 55 s; to hit 30-45 s keep total spoken text under ~70 words.
+
+- 2026-12-23: competitor data (@akhyaantar via business_discovery): 'Day 1 of learn Hanuman Chalisa' series 16-28 lakh views, 'Ravan ka beta' 6.4 lakh, 'Part 1 of story of Shani Dev' 2.1 lakh. Asked user: daily shloka series / Part 1-2 stories / pauranik horror (Garud Puran narak series etc.) - awaiting answer.
