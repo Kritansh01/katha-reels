@@ -157,6 +157,7 @@ The user has Claude Pro.
 | 58 Krishna's departure, Jara's arrow (Bali reborn) (42 s, trendy) | **Posted 2026-12-23 (auto)** on IG https://www.instagram.com/reel/DhSxL1bhuQp/ and FB https://www.facebook.com/reel/1577192917521207/ |
 | 59 Ashwatthama, still alive? (44 s, trendy + dark/rahasya test) | **Posted 2026-12-24 (auto)** on IG https://www.instagram.com/reel/DhVWDVHRDAV/ and FB https://www.facebook.com/reel/30269439192663326/ |
 | 60 Indrajit (Meghnad), Nikumbhila yagya (38 s, trendy) | **Posted 2026-12-25 (auto)** on IG https://www.instagram.com/reel/DhX624pBiZ9/ and FB https://www.facebook.com/reel/2147788595868346/ |
+| 61 Yudhishthir: Duryodhan in heaven, Pandavas in hell (42 s, trendy) | **Posted 2026-12-26 1 PM (auto)** on IG https://www.instagram.com/reel/DhZycJSt70N/ and FB https://www.facebook.com/reel/29949466784688937/ |
 
 ## 8. YouTube
 
