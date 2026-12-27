@@ -159,6 +159,7 @@ The user has Claude Pro.
 | 60 Indrajit (Meghnad), Nikumbhila yagya (38 s, trendy) | **Posted 2026-12-25 (auto)** on IG https://www.instagram.com/reel/DhX624pBiZ9/ and FB https://www.facebook.com/reel/2147788595868346/ |
 | 61 Yudhishthir: Duryodhan in heaven, Pandavas in hell (42 s, trendy) | **Posted 2026-12-26 1 PM (auto)** on IG https://www.instagram.com/reel/DhZycJSt70N/ and FB https://www.facebook.com/reel/29949466784688937/ |
 | 62 Why Shani limps: Pippalad (41 s, trendy) | **Posted 2026-12-26 (auto)** on IG https://www.instagram.com/reel/Dhafmbax9-J/ and FB https://www.facebook.com/reel/1481518027530765/ |
+| 63 Hanuman forgets his powers: rishis' curse (43 s, trendy) | **Posted 2026-12-27 (auto)** on IG https://www.instagram.com/reel/DhdEmkco5_j/ and FB https://www.facebook.com/reel/1196770622908618/ |
 
 ## 8. YouTube
 
