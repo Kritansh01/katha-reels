@@ -161,6 +161,7 @@ The user has Claude Pro.
 | 62 Why Shani limps: Pippalad (41 s, trendy) | **Posted 2026-12-26 (auto)** on IG https://www.instagram.com/reel/Dhafmbax9-J/ and FB https://www.facebook.com/reel/1481518027530765/ |
 | 63 Hanuman forgets his powers: rishis' curse (43 s, trendy) | **Posted 2026-12-27 (auto)** on IG https://www.instagram.com/reel/DhdEmkco5_j/ and FB https://www.facebook.com/reel/1196770622908618/ |
 | 64 Vishnu offers his eye, gets Sudarshan (41 s, trendy) | **Posted 2026-12-28 (auto)** on IG https://www.instagram.com/reel/DhfpKc0sdT7/ and FB https://www.facebook.com/reel/2860751304321615/ |
+| 65 Karna: two curses and a gift (43 s, trendy) | **Posted 2026-12-29 (auto)** on IG https://www.instagram.com/reel/DhiOMkJsqSm/ and FB https://www.facebook.com/reel/1231505622895551/ |
 
 ## 8. YouTube
 
@@ -226,3 +227,5 @@ New rules for every reel from now:
 - 2026-12-23: competitor data (@akhyaantar via business_discovery): 'Day 1 of learn Hanuman Chalisa' series 16-28 lakh views, 'Ravan ka beta' 6.4 lakh, 'Part 1 of story of Shani Dev' 2.1 lakh. Asked user: daily shloka series / Part 1-2 stories / pauranik horror (Garud Puran narak series etc.) - awaiting answer.
 
 - 2026-12-25 check: trendy reels 57-59 so far 124-134 views (avg watch 11-12 s), no lift yet vs older ~120-200. Re-check after a week.
+
+- 2026-12-29 check: trendy reels 57-64 = 109-148 views each (avg watch 7-24 s), same as before; reach seems capped (~130), not a topic problem. Format change (series / Part 1-2 / horror) still awaiting user.
