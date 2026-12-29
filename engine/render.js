@@ -39,7 +39,8 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
     // audio: soft drone bed, plus voice clips placed at their subtitle times (drone ducks under the voice)
     const tmp = arg + '.video.mp4'; fs.renameSync(arg, tmp);
-    const drone = `aevalsrc='(0.10*sin(2*PI*130.81*t)+0.07*sin(2*PI*196*t)*(0.7+0.3*sin(2*PI*0.2*t))+0.05*sin(2*PI*261.63*t)*(0.6+0.4*sin(2*PI*0.13*t+1))+0.03*sin(2*PI*392*t)*(0.5+0.5*sin(2*PI*0.5*t)))':s=44100:d=${dur}`;
+    const mood = await page.evaluate(() => window.MOOD || '');
+    const drone = mood === 'horror' ? `aevalsrc='(0.12*sin(2*PI*55*t)+0.09*sin(2*PI*58.27*t)+0.06*sin(2*PI*77.78*t)*(0.6+0.4*sin(2*PI*0.11*t))+0.03*sin(2*PI*116.5*t)*(0.5+0.5*sin(2*PI*0.07*t+2)))':s=44100:d=${dur}` : `aevalsrc='(0.10*sin(2*PI*130.81*t)+0.07*sin(2*PI*196*t)*(0.7+0.3*sin(2*PI*0.2*t))+0.05*sin(2*PI*261.63*t)*(0.6+0.4*sin(2*PI*0.13*t+1))+0.03*sin(2*PI*392*t)*(0.5+0.5*sin(2*PI*0.5*t)))':s=44100:d=${dur}`;
     const args = ['-y', '-v', 'error', '-i', tmp, '-f', 'lavfi', '-i', drone];
     let fc = `[1]aecho=0.8:0.7:120|260:0.35|0.2,lowpass=f=1800,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, dur - 2)}:d=2,volume=${timing ? 0.5 : take ? 0.3 : 1.4}[bed]`;
     let mix = '[bed]';
@@ -56,7 +57,8 @@ body{margin:0;background:#000}</style></head><body><canvas id="c" width="720" he
         const items = await page.evaluate(() => narrationItems());
         const booms = items.map((it, i) => (it.pause || 0) >= 0.5 ? take.voiceAt + tl[i].end + 0.05 : null).filter(x => x != null);
         const cuts = (await page.evaluate(() => SCENES.map(s => s.a))).map(a => a + take.voiceAt).filter(t => t > 0.5 && !booms.some(b => Math.abs(b - t) < 1.2));
-        args.push('-stream_loop', '-1', '-i', path.join(SFX, 'bed.mp3'));
+        const bedFile = mood === 'horror' && fs.existsSync(path.join(SFX, 'bed_horror.mp3')) ? 'bed_horror.mp3' : 'bed.mp3';
+        args.push('-stream_loop', '-1', '-i', path.join(SFX, bedFile));
         fc += `;[3]atrim=0:${dur},afade=t=in:d=1,afade=t=out:st=${Math.max(0, dur - 2)}:d=2,volume=1.0[amb0];[amb0][vsc]sidechaincompress=threshold=0.04:ratio=3:attack=30:release=350[amb]`;
         let k = 4, fx = '';
         for (const t of cuts) { args.push('-i', path.join(SFX, 'whoosh.mp3')); const m = Math.round((t - 0.35) * 1000); fc += `;[${k}]adelay=${m}|${m},volume=0.45[w${k}]`; fx += `[w${k}]`; k++; }
