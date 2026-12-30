@@ -163,6 +163,7 @@ The user has Claude Pro.
 | 64 Vishnu offers his eye, gets Sudarshan (41 s, trendy) | **Posted 2026-12-28 (auto)** on IG https://www.instagram.com/reel/DhfpKc0sdT7/ and FB https://www.facebook.com/reel/2860751304321615/ |
 | 65 Karna: two curses and a gift (43 s, trendy) | **Posted 2026-12-29 (auto)** on IG https://www.instagram.com/reel/DhiOMkJsqSm/ and FB https://www.facebook.com/reel/1231505622895551/ |
 | 66 Narsimha: Hiranyakashipu boon broken (38 s, trendy) | **Posted 2026-12-30 1 PM (auto)** on IG https://www.instagram.com/reel/DhkFt7FRp_J/ and FB https://www.facebook.com/reel/1224247750180642/ |
+| 67 Ravan: name given by Shiv (35 s, trendy) | **Posted 2026-12-30 (auto)** on IG https://www.instagram.com/reel/Dhkyxo3xkHM/ and FB https://www.facebook.com/reel/2373569046754119/ |
 
 ## 8. YouTube
 
