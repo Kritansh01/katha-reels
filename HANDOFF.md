@@ -162,6 +162,7 @@ The user has Claude Pro.
 | 63 Hanuman forgets his powers: rishis' curse (43 s, trendy) | **Posted 2026-12-27 (auto)** on IG https://www.instagram.com/reel/DhdEmkco5_j/ and FB https://www.facebook.com/reel/1196770622908618/ |
 | 64 Vishnu offers his eye, gets Sudarshan (41 s, trendy) | **Posted 2026-12-28 (auto)** on IG https://www.instagram.com/reel/DhfpKc0sdT7/ and FB https://www.facebook.com/reel/2860751304321615/ |
 | 65 Karna: two curses and a gift (43 s, trendy) | **Posted 2026-12-29 (auto)** on IG https://www.instagram.com/reel/DhiOMkJsqSm/ and FB https://www.facebook.com/reel/1231505622895551/ |
+| 66 | narsimha (Hiranyakashipu boon, 38 s) | 12-30 1 PM | DhkFt7FRp_J | 1224247750180642 |
 
 ## 8. YouTube
 
